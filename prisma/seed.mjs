@@ -8,79 +8,109 @@ const prisma = new PrismaClient({ adapter });
 
 const products = [
   {
-    name: "Supa Mug Ceramic",
-    slug: "supa-mug-ceramic",
-    shortDescription: "Un mug robuste pour accompagner les sessions de code.",
+    name: "Tente ultralight 1 place",
+    slug: "tente-ultralight-1-place",
+    shortDescription:
+      "Abri solo compact pour bivouacs rapides et longues traversees.",
     description:
-      "Le Supa Mug Ceramic garde votre boisson a portee de main pendant les longues journees de formation. Sa finition mate facilite la prise en main et son format reste confortable sur un bureau charge.",
+      "Une tente 1 place minimaliste pour les randonneurs qui veulent dormir protege sans porter plus que necessaire. Sa structure basse tient bien au vent, son volume reste confortable pour une nuit en autonomie et son rangement se glisse facilement dans un sac leger.",
     specifications:
-      "Contenance 350 ml\nCeramique emaillee\nCompatible lave-vaisselle\nColoris blanc et vert",
-    priceCents: 1890,
-    imageUrl: "/products/supa-mug.svg",
+      "Poids 980 g\nDouble toit ripstop 20D\nColonne d'eau 3000 mm\nArceaux aluminium\nSardines incluses\nFormat range 38 x 12 cm",
+    priceCents: 28900,
+    imageUrl: "/products/tente-ultralight.svg",
   },
   {
-    name: "Notebook App Router",
-    slug: "notebook-app-router",
-    shortDescription: "Carnet de notes pointille pour schemas et routes.",
+    name: "Sac de couchage 3 saisons",
+    slug: "sac-couchage-3-saisons",
+    shortDescription:
+      "Couchage chaud, compressible et fiable du printemps a l'automne.",
     description:
-      "Un carnet simple pour dessiner des arborescences App Router, noter les props serveur et suivre les decisions de conception pendant le TP.",
+      "Un sac de couchage 3 saisons pense pour les nuits fraiches en altitude. Le garnissage synthetique premium conserve son pouvoir isolant dans l'humidite et la coupe momie limite les pertes de chaleur sans bloquer les mouvements.",
     specifications:
-      "96 pages pointillees\nPapier 100 g/m2\nCouverture rigide\nFormat A5",
-    priceCents: 1290,
-    imageUrl: "/products/notebook.svg",
+      "Temperature confort 2 C\nGarnissage synthetique haute loft\nPoids 1180 g\nZip double curseur\nCollerette thermique\nSac de compression inclus",
+    priceCents: 17900,
+    imageUrl: "/products/sac-couchage.svg",
   },
   {
-    name: "Sticker Pack RSC",
-    slug: "sticker-pack-rsc",
-    shortDescription: "Six stickers pour decorer ordinateur et carnet.",
+    name: "Filtre \u00e0 eau compact",
+    slug: "filtre-eau-compact",
+    shortDescription:
+      "Filtration legere pour boire aux sources et alleger les reserves.",
     description:
-      "Un lot de stickers autour des bases Next.js: App Router, RSC, Prisma, SQLite, next/image et Tailwind CSS.",
+      "Ce filtre compact transforme les points d'eau du parcours en autonomie supplementaire. Il se visse sur une gourde souple standard, se nettoie sur le terrain et garde un debit confortable pendant les longues etapes.",
     specifications:
-      "6 stickers vinyle\nFinition mate\nResistant aux rayures\nDiametre moyen 55 mm",
-    priceCents: 790,
-    imageUrl: "/products/stickers.svg",
+      "Poids 62 g\nDebit jusqu'a 1,5 L/min\nMembrane 0,1 micron\nCompatible gourdes 28 mm\nNettoyage par retro-lavage\nDuree de vie jusqu'a 100 000 L",
+    priceCents: 4490,
+    imageUrl: "/products/filtre-eau.svg",
   },
   {
-    name: "Desk Mat Prisma",
-    slug: "desk-mat-prisma",
-    shortDescription: "Tapis de bureau large avec surface textile douce.",
+    name: "R\u00e9chaud titane",
+    slug: "rechaud-titane",
+    shortDescription:
+      "Bruleur ultraleger pour repas chauds et cafe de bivouac.",
     description:
-      "Le Desk Mat Prisma offre une surface confortable pour clavier, souris et carnet. Son dessous antiderapant reste stable pendant les exercices.",
+      "Un rechaud titane simple, robuste et precis pour cuisiner vite sans charger le sac. Les supports crantes stabilisent la popote, la flamme se regle finement et le format plie disparait dans une tasse de trekking.",
     specifications:
-      "Dimensions 800 x 300 mm\nBase caoutchouc\nSurface textile\nBords cousus",
-    priceCents: 3490,
-    imageUrl: "/products/desk-mat.svg",
+      "Poids 48 g\nPuissance 2800 W\nTitane et acier inox\nAllumage manuel\nCompatible cartouches vissees\nHousse textile incluse",
+    priceCents: 5990,
+    imageUrl: "/products/rechaud-titane.svg",
   },
   {
-    name: "Supa Tote Bag",
-    slug: "supa-tote-bag",
-    shortDescription: "Sac en coton pour transporter ordinateur et supports.",
+    name: "Sac \u00e0 dos 45L",
+    slug: "sac-dos-45l",
+    shortDescription:
+      "Portage stable pour treks legers de deux a quatre jours.",
     description:
-      "Un tote bag epais et reutilisable, pense pour transporter les supports de cours, un chargeur et quelques accessoires de bureau.",
+      "Un sac 45L structure pour garder le poids pres du dos et acceder vite au materiel essentiel. La ceinture enveloppante, les poches laterales et le panneau dorsal ventile en font une base efficace pour les itineraires engages.",
     specifications:
-      "Coton 280 g/m2\nAnses longues\nPoche interieure\nImpression une couleur",
-    priceCents: 1590,
-    imageUrl: "/products/tote-bag.svg",
+      "Volume 45 L\nPoids 1260 g\nDos ventile reglable\nCeinture avec poches zippees\nFixations batons\nHousse pluie integree",
+    priceCents: 21900,
+    imageUrl: "/products/sac-dos-45l.svg",
   },
   {
-    name: "Keyboard Shortcut Cards",
-    slug: "keyboard-shortcut-cards",
-    shortDescription: "Cartes memo pour raccourcis et commandes utiles.",
+    name: "Matelas gonflable isol\u00e9",
+    slug: "matelas-gonflable-isole",
+    shortDescription:
+      "Confort compact et isolation serieuse pour nuits froides.",
     description:
-      "Un petit jeu de cartes pour garder sous les yeux les commandes pnpm, Prisma et les conventions de fichiers Next.js vues en Jour 1.",
+      "Ce matelas gonflable isole apporte une vraie barriere contre le sol sans prendre de place. Les chambres stabilisent le couchage, la valve rapide simplifie le campement et le tissu silencieux limite les frottements sous la tente.",
     specifications:
-      "24 cartes recto-verso\nPapier epais 350 g/m2\nFormat 90 x 55 mm\nBoite carton",
-    priceCents: 990,
-    imageUrl: "/products/cards.svg",
+      "R-Value 4,2\nPoids 520 g\nEpaisseur 7 cm\nDimensions 183 x 55 cm\nValve double flux\nSac pompe inclus",
+    priceCents: 12900,
+    imageUrl: "/products/matelas-isole.svg",
+  },
+  {
+    name: "Lampe frontale rechargeable",
+    slug: "lampe-frontale-rechargeable",
+    shortDescription:
+      "Eclairage puissant et rechargeable pour sentiers et campement.",
+    description:
+      "Une frontale compacte pour partir avant l'aube, lire une carte au camp ou terminer une etape tardive. Le faisceau mixte couvre la marche comme les gestes precis, avec une batterie USB-C simple a recharger.",
+    specifications:
+      "Puissance 450 lumens\nBatterie USB-C\nAutonomie jusqu'a 80 h\nMode rouge\nIPX4\nPoids 78 g",
+    priceCents: 6990,
+    imageUrl: "/products/lampe-frontale.svg",
+  },
+  {
+    name: "Veste imperm\u00e9able compressible",
+    slug: "veste-impermeable-compressible",
+    shortDescription:
+      "Protection pluie coupe-vent qui reste toujours au fond du sac.",
+    description:
+      "Une veste impermeable sobre et technique pour absorber les changements de meteo. La membrane respirante, les coutures etanches et la capuche ajustable protegent efficacement, puis la veste se compresse dans sa poche.",
+    specifications:
+      "Membrane 2,5 couches\nColonne d'eau 20 000 mm\nRespirabilite 15 000 g/m2/24 h\nCoutures etanchees\nPoids 260 g\nRangement poche interne",
+    priceCents: 15900,
+    imageUrl: "/products/veste-impermeable.svg",
   },
 ];
 
 async function main() {
+  await prisma.product.deleteMany();
+
   for (const product of products) {
-    await prisma.product.upsert({
-      where: { slug: product.slug },
-      update: product,
-      create: product,
+    await prisma.product.create({
+      data: product,
     });
   }
 }

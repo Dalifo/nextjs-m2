@@ -7,17 +7,17 @@ type AdminLayoutProps = {
 export default function AdminLayout({ children }: AdminLayoutProps) {
   return (
     <div className="min-h-screen bg-slate-950 text-slate-50">
-      <header className="border-b border-slate-800 bg-slate-900">
+      <header className="border-b border-emerald-900/40 bg-slate-950">
         <div className="mx-auto flex w-full max-w-6xl items-center justify-between px-4 py-5">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wide text-emerald-300">
-              Admin
+            <p className="text-xs font-bold uppercase tracking-[0.24em] text-amber-300">
+              Summit Supply Admin
             </p>
-            <h1 className="text-xl font-bold">Catalogue produits</h1>
+            <h1 className="text-xl font-black">Catalogue outdoor</h1>
           </div>
           <Link
             href="/"
-            className="rounded-md border border-slate-700 px-3 py-2 text-sm font-medium text-slate-200 transition hover:bg-slate-800"
+            className="rounded-full border border-slate-700 px-3 py-2 text-sm font-bold text-slate-200 transition hover:bg-slate-800"
           >
             Retour boutique
           </Link>

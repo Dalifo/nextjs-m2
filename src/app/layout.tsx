@@ -9,8 +9,8 @@ const supaSans = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "my-supa-store",
-  description: "Mini boutique Next.js Jour 1",
+  title: "Summit Supply",
+  description: "\u00c9quipement l\u00e9ger pour randonn\u00e9es s\u00e9rieuses.",
 };
 
 export default function RootLayout({
@@ -20,7 +20,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="fr" className={`${supaSans.variable} h-full antialiased`}>
-      <body className="min-h-full bg-zinc-50 text-zinc-950">{children}</body>
+      <body className="min-h-full bg-[#f5f1e8] text-slate-950">
+        {children}
+      </body>
     </html>
   );
 }

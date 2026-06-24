@@ -14,9 +14,9 @@ type AdminProductTableProps = {
 
 export function AdminProductTable({ products }: AdminProductTableProps) {
   return (
-    <div className="overflow-hidden rounded-lg border border-slate-700 bg-slate-900">
+    <div className="overflow-hidden rounded-2xl border border-emerald-900/40 bg-slate-900 shadow-2xl shadow-black/20">
       <table className="w-full min-w-[720px] border-collapse text-left text-sm">
-        <thead className="bg-slate-800 text-xs uppercase tracking-wide text-slate-300">
+        <thead className="bg-emerald-950/50 text-xs uppercase tracking-wide text-slate-300">
           <tr>
             <th className="px-5 py-4">Nom</th>
             <th className="px-5 py-4">Slug</th>
@@ -26,10 +26,10 @@ export function AdminProductTable({ products }: AdminProductTableProps) {
         </thead>
         <tbody className="divide-y divide-slate-800 text-slate-100">
           {products.map((product) => (
-            <tr key={product.id}>
+            <tr key={product.id} className="transition hover:bg-slate-800/70">
               <td className="px-5 py-4 font-medium">{product.name}</td>
               <td className="px-5 py-4 text-slate-300">{product.slug}</td>
-              <td className="px-5 py-4 text-emerald-300">
+              <td className="px-5 py-4 font-bold text-amber-300">
                 {formatPrice(product.priceCents)}
               </td>
               <td className="px-5 py-4 text-slate-300">

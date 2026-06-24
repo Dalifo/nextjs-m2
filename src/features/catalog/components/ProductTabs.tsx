@@ -23,7 +23,7 @@ export function ProductTabs({
 
   return (
     <section className="grid gap-5">
-      <div className="flex flex-wrap gap-2 border-b border-zinc-200">
+      <div className="flex flex-wrap gap-2 border-b border-stone-300">
         {tabs.map((tab) => {
           const isActive = activeTab === tab.value;
 
@@ -31,10 +31,10 @@ export function ProductTabs({
             <Link
               key={tab.value}
               href={`/products/${slug}?tab=${tab.value}`}
-              className={`border-b-2 px-4 py-3 text-sm font-medium transition ${
+              className={`border-b-2 px-4 py-3 text-sm font-bold transition ${
                 isActive
-                  ? "border-emerald-600 text-emerald-700"
-                  : "border-transparent text-zinc-500 hover:border-zinc-300 hover:text-zinc-900"
+                  ? "border-amber-500 text-emerald-950"
+                  : "border-transparent text-slate-500 hover:border-stone-400 hover:text-slate-900"
               }`}
             >
               {tab.label}
@@ -42,7 +42,7 @@ export function ProductTabs({
           );
         })}
       </div>
-      <div className="rounded-lg border border-zinc-200 bg-white p-5 text-sm leading-7 text-zinc-700">
+      <div className="rounded-2xl border border-stone-300 bg-[#fffaf0] p-6 text-sm leading-7 text-slate-700 shadow-sm">
         {content.split("\n").map((line) => (
           <p key={line}>{line}</p>
         ))}
