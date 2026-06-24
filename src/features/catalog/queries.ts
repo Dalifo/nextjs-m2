@@ -1,13 +1,87 @@
 import { prisma } from "@/lib/prisma";
+import { unstable_cache } from "next/cache";
 
-export function getProducts() {
-  return prisma.product.findMany({
-    orderBy: { createdAt: "asc" },
-  });
-}
+const productListSelect = {
+  id: true,
+  name: true,
+  slug: true,
+  shortDescription: true,
+  priceCents: true,
+  imageUrl: true,
+} as const;
+
+const productDetailSelect = {
+  ...productListSelect,
+  description: true,
+  specifications: true,
+} as const;
+
+const adminProductSelect = {
+  id: true,
+  name: true,
+  slug: true,
+  priceCents: true,
+  createdAt: true,
+} as const;
+
+export const getProducts = unstable_cache(
+  async () =>
+    prisma.product.findMany({
+      orderBy: { createdAt: "asc" },
+      select: productDetailSelect,
+    }),
+  ["summit-supply-products"],
+  { revalidate: 300 },
+);
+
+export const getProductList = unstable_cache(
+  async () =>
+    prisma.product.findMany({
+      orderBy: { createdAt: "asc" },
+      select: productListSelect,
+    }),
+  ["summit-supply-product-list"],
+  { revalidate: 300 },
+);
+
+export const getAdminProducts = unstable_cache(
+  async () =>
+    prisma.product.findMany({
+      orderBy: { createdAt: "asc" },
+      select: adminProductSelect,
+    }),
+  ["summit-supply-admin-products"],
+  { revalidate: 300 },
+);
+
+export const getProductSlugs = unstable_cache(
+  async () =>
+    prisma.product.findMany({
+      orderBy: { createdAt: "asc" },
+      select: { slug: true },
+    }),
+  ["summit-supply-product-slugs"],
+  { revalidate: 300 },
+);
+
+const getCachedProductBySlug = unstable_cache(
+  async (slug: string) =>
+    prisma.product.findUnique({
+      where: { slug },
+      select: productDetailSelect,
+    }),
+  ["summit-supply-product-detail"],
+  { revalidate: 300 },
+);
 
 export function getProductBySlug(slug: string) {
-  return prisma.product.findUnique({
-    where: { slug },
-  });
+  return getCachedProductBySlug(slug);
+}
+
+export async function getProductStaticParams() {
+  const products = await getProductSlugs();
+
+  return products.map((product) => ({
+    slug: product.slug,
+  }));
 }

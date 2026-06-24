@@ -9,7 +9,7 @@ type ProductTabsProps = {
 
 const tabs = [
   { value: "description", label: "Description" },
-  { value: "specifications", label: "Specifications" },
+  { value: "specifications", label: "Spécifications" },
 ] as const;
 
 export function ProductTabs({
@@ -22,8 +22,8 @@ export function ProductTabs({
     activeTab === "specifications" ? specifications : description;
 
   return (
-    <section className="grid gap-5">
-      <div className="flex flex-wrap gap-2 border-b border-stone-300">
+    <section className="grid gap-4">
+      <div className="flex w-fit flex-wrap gap-1 rounded-full border border-stone-300/80 bg-[#fffaf0] p-1 shadow-sm">
         {tabs.map((tab) => {
           const isActive = activeTab === tab.value;
 
@@ -31,10 +31,10 @@ export function ProductTabs({
             <Link
               key={tab.value}
               href={`/products/${slug}?tab=${tab.value}`}
-              className={`border-b-2 px-4 py-3 text-sm font-bold transition ${
+              className={`rounded-full px-4 py-2 text-sm font-black transition ${
                 isActive
-                  ? "border-amber-500 text-emerald-950"
-                  : "border-transparent text-slate-500 hover:border-stone-400 hover:text-slate-900"
+                  ? "bg-emerald-950 text-white"
+                  : "text-slate-500 hover:bg-stone-100 hover:text-slate-900"
               }`}
             >
               {tab.label}
@@ -42,7 +42,7 @@ export function ProductTabs({
           );
         })}
       </div>
-      <div className="rounded-2xl border border-stone-300 bg-[#fffaf0] p-6 text-sm leading-7 text-slate-700 shadow-sm">
+      <div className="rounded-xl border border-stone-300/80 bg-[#fffaf0] p-5 text-sm leading-7 text-slate-700 shadow-sm sm:p-6">
         {content.split("\n").map((line) => (
           <p key={line}>{line}</p>
         ))}

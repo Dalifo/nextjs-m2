@@ -29,9 +29,9 @@ export function AddToCartButton({ product }: AddToCartButtonProps) {
         addItem(product);
         setHasAdded(true);
       }}
-      className="rounded-full bg-amber-500 px-6 py-3 text-sm font-black text-slate-950 shadow-lg shadow-amber-950/10 transition hover:-translate-y-0.5 hover:bg-amber-400"
+      className="rounded-full bg-[#b7652c] px-6 py-3 text-sm font-black text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-[#9f5527]"
     >
-      {hasAdded ? "Ajoute au panier" : "Ajouter au panier"}
+      {hasAdded ? "Ajouté au panier" : "Ajouter au panier"}
     </button>
   );
 }

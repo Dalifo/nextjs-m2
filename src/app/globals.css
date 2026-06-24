@@ -17,18 +17,13 @@ body {
   font-family: var(--font-supa-sans), Arial, Helvetica, sans-serif;
 }
 
-.shop-fade-in {
-  animation: shop-fade-in 0.5s ease-out;
-}
-
-@keyframes shop-fade-in {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.topo-surface {
+  background-image:
+    radial-gradient(circle at 18% 18%, rgba(21, 83, 45, 0.08) 0 1px, transparent 1px),
+    linear-gradient(135deg, rgba(21, 83, 45, 0.08) 0 1px, transparent 1px),
+    linear-gradient(45deg, rgba(183, 101, 44, 0.08) 0 1px, transparent 1px);
+  background-size:
+    28px 28px,
+    42px 42px,
+    64px 64px;
 }

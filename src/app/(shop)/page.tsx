@@ -1,56 +1,62 @@
 import Link from "next/link";
+import Image from "next/image";
 import { ProductGrid } from "@/features/catalog/components/ProductGrid";
-import { getProducts } from "@/features/catalog/queries";
+import { getProductList } from "@/features/catalog/queries";
 
 export default async function HomePage() {
-  const products = await getProducts();
+  const products = await getProductList();
 
   return (
-    <div className="mx-auto grid w-full max-w-6xl gap-12 px-4 py-8 sm:py-12">
-      <section className="relative overflow-hidden rounded-[2rem] bg-slate-950 px-5 py-12 text-white shadow-2xl shadow-slate-950/20 sm:px-10 lg:px-14 lg:py-16">
-        <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(20,83,45,0.92),rgba(15,23,42,0.96)_48%,rgba(124,45,18,0.82))]" />
-        <div className="absolute inset-x-0 bottom-0 h-36 bg-[linear-gradient(145deg,transparent_35%,rgba(245,241,232,0.12)_36%,rgba(245,241,232,0.12)_50%,transparent_51%)]" />
-        <div className="absolute right-0 top-0 h-full w-1/2 bg-[linear-gradient(120deg,transparent_15%,rgba(251,191,36,0.16)_16%,transparent_45%)]" />
-        <div className="relative grid gap-8 lg:grid-cols-[1fr_0.72fr] lg:items-end">
+    <div className="mx-auto grid w-full max-w-6xl gap-10 px-4 py-6 sm:py-8">
+      <section className="topo-surface relative overflow-hidden rounded-[1.5rem] border border-stone-300/80 bg-[#f8f3e8] px-5 py-7 shadow-sm sm:px-8 lg:px-10">
+        <div className="relative grid gap-7 lg:grid-cols-[0.98fr_0.78fr] lg:items-center">
           <div className="grid gap-6">
-            <p className="text-xs font-bold uppercase tracking-[0.28em] text-amber-200">
-              Trekking leger / bivouac / trail
-            </p>
-            <div className="grid gap-4">
-              <h1 className="max-w-3xl text-4xl font-black leading-tight sm:text-6xl">
+            <div className="inline-flex w-fit items-center gap-2 rounded-full border border-emerald-950/10 bg-white/55 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.2em] text-emerald-950">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#b7652c]" />
+              Trekking léger
+            </div>
+            <div className="grid gap-3">
+              <h1 className="max-w-2xl text-4xl font-black leading-[1.02] text-slate-950 sm:text-5xl">
                 Summit Supply
               </h1>
-              <p className="max-w-2xl text-lg font-medium text-stone-100 sm:text-xl">
-                &Eacute;quipement l&eacute;ger pour randonn&eacute;es s&eacute;rieuses.
+              <p className="max-w-2xl text-lg font-semibold leading-7 text-emerald-950 sm:text-xl">
+                L&apos;essentiel pour marcher loin, dormir léger et garder le
+                rythme.
               </p>
-              <p className="max-w-2xl text-sm leading-7 text-stone-200 sm:text-base">
-                Une selection outdoor courte, technique et fiable pour partir
-                plus loin sans transformer le sac en fardeau.
+              <p className="max-w-2xl text-sm leading-7 text-slate-700 sm:text-base">
+                Une sélection courte de matériel outdoor pour bivouac,
+                montagne et sorties rapides, sans surcharge ni promesse
+                inutile.
               </p>
             </div>
-            <Link
-              href="#catalogue"
-              className="w-fit rounded-full bg-amber-500 px-5 py-3 text-sm font-bold text-slate-950 shadow-lg shadow-amber-950/20 transition hover:-translate-y-0.5 hover:bg-amber-400"
-            >
-              Voir les produits
-            </Link>
+            <div className="flex flex-wrap items-center gap-3">
+              <Link
+                href="#catalogue"
+                className="rounded-full bg-emerald-950 px-5 py-3 text-sm font-black text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-slate-950"
+              >
+                Explorer le catalogue
+              </Link>
+              <span className="text-xs font-bold uppercase tracking-[0.18em] text-slate-500">
+                8 essentiels terrain
+              </span>
+            </div>
           </div>
-          <div className="grid gap-3 rounded-2xl border border-white/15 bg-white/10 p-5 backdrop-blur">
-            <p className="text-sm font-semibold text-amber-100">
-              Selection Jour 1
-            </p>
-            <div className="grid grid-cols-2 gap-3 text-sm text-stone-100">
-              <span className="rounded-xl bg-white/10 px-3 py-3">8 pieces</span>
-              <span className="rounded-xl bg-white/10 px-3 py-3">
-                Bivouac leger
-              </span>
-              <span className="rounded-xl bg-white/10 px-3 py-3">
-                3 saisons
-              </span>
-              <span className="rounded-xl bg-white/10 px-3 py-3">
-                Pack compact
-              </span>
+
+          <div className="relative min-h-[260px] overflow-hidden rounded-[1.25rem] border border-emerald-950/10 bg-[#efe4d0] p-4 shadow-inner">
+            <div className="absolute left-4 top-4 z-10 rounded-full bg-white/75 px-3 py-1 text-[11px] font-black uppercase tracking-[0.16em] text-emerald-950">
+              Pack bivouac
             </div>
+            <div className="absolute bottom-4 right-4 z-10 rounded-full bg-[#b7652c] px-3 py-1 text-[11px] font-black uppercase tracking-[0.16em] text-white">
+              980 g
+            </div>
+            <Image
+              src="/products/tente-ultralight.svg"
+              alt="Tente ultralight Summit Supply"
+              width={720}
+              height={520}
+              priority
+              className="relative z-0 h-full min-h-[230px] w-full object-contain drop-shadow-[0_18px_26px_rgba(15,23,42,0.16)]"
+            />
           </div>
         </div>
       </section>
@@ -58,23 +64,25 @@ export default async function HomePage() {
       <section className="grid gap-4 md:grid-cols-3">
         {[
           [
-            "Materiel choisi",
-            "Un catalogue resserre autour des essentiels de randonnee.",
+            "Selection courte",
+            "Des essentiels lisibles pour composer un sac coherent.",
           ],
           [
             "Poids maitrise",
-            "Des produits penses pour reduire la charge sans sacrifier l'usage.",
+            "Des formats compacts pour garder de l'energie sur la trace.",
           ],
           [
             "Terrain reel",
-            "Des fiches simples, lisibles, orientees bivouac et trekking.",
+            "Des fiches sobres, utiles et orientees usage outdoor.",
           ],
         ].map(([title, text]) => (
           <div
             key={title}
-            className="rounded-2xl border border-stone-300 bg-[#fffaf0] p-5 shadow-sm"
+            className="rounded-xl border border-stone-300/80 bg-[#fffaf0] p-4 shadow-sm"
           >
-            <h2 className="text-base font-bold text-emerald-950">{title}</h2>
+            <h2 className="text-sm font-black uppercase tracking-[0.14em] text-emerald-950">
+              {title}
+            </h2>
             <p className="mt-2 text-sm leading-6 text-slate-600">{text}</p>
           </div>
         ))}
@@ -87,12 +95,12 @@ export default async function HomePage() {
               Catalogue
             </p>
             <h2 className="text-3xl font-black text-slate-950">
-              Essentials de montagne
+              Essentiels de montagne
             </h2>
           </div>
           <p className="max-w-xl text-sm leading-6 text-slate-600">
-            Des produits outdoor realistes, servis par Prisma cote serveur et
-            affiches avec des composants Next.js 16.
+            Un mini catalogue outdoor dense, lisible et centre sur les pieces
+            qui comptent vraiment dans le sac.
           </p>
         </div>
         <ProductGrid products={products} />

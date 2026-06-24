@@ -5,10 +5,10 @@ export function formatPrice(priceCents: number) {
   }).format(priceCents / 100);
 }
 
-export function formatDate(date: Date) {
+export function formatDate(date: Date | string) {
   return new Intl.DateTimeFormat("fr-FR", {
     day: "2-digit",
     month: "2-digit",
     year: "numeric",
-  }).format(date);
+  }).format(new Date(date));
 }

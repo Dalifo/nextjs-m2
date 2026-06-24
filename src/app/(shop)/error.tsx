@@ -7,20 +7,24 @@ type ErrorPageProps = {
 
 export default function ErrorPage({ error, reset }: ErrorPageProps) {
   return (
-    <div className="mx-auto grid w-full max-w-3xl gap-5 px-4 py-16">
-      <p className="text-sm font-bold uppercase tracking-wide text-red-700">
-        Summit Supply
-      </p>
-      <h1 className="text-3xl font-black text-slate-950">
-        Impossible d&apos;afficher cette page.
-      </h1>
-      <p className="text-sm leading-6 text-slate-600">{error.message}</p>
+    <div className="mx-auto grid w-full max-w-3xl gap-5 px-4 py-12">
+      <div className="topo-surface rounded-[1.5rem] border border-stone-300/80 bg-[#fffaf0] p-6 shadow-sm">
+        <p className="text-xs font-black uppercase tracking-[0.18em] text-red-700">
+          Summit Supply
+        </p>
+        <h1 className="mt-3 text-3xl font-black text-slate-950">
+          Impossible d&apos;afficher cette page.
+        </h1>
+        <p className="mt-3 text-sm leading-6 text-slate-600">
+          {error.message}
+        </p>
+      </div>
       <button
         type="button"
         onClick={reset}
-        className="w-fit rounded-full bg-slate-950 px-4 py-2 text-sm font-bold text-white transition hover:bg-emerald-950"
+        className="w-fit rounded-full bg-emerald-950 px-4 py-2 text-sm font-black text-white transition hover:bg-slate-950"
       >
-        Reessayer
+        Réessayer
       </button>
     </div>
   );

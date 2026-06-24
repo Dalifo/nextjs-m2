@@ -6,7 +6,10 @@ import {
   getProductBadges,
   getProductUse,
 } from "@/features/catalog/productPresentation";
-import { getProductBySlug } from "@/features/catalog/queries";
+import {
+  getProductBySlug,
+  getProductStaticParams,
+} from "@/features/catalog/queries";
 import { formatPrice } from "@/lib/format";
 
 type ProductPageProps = {
@@ -18,6 +21,10 @@ function getActiveTab(tab: string | string[] | undefined) {
   const value = Array.isArray(tab) ? tab[0] : tab;
 
   return value === "specifications" ? "specifications" : "description";
+}
+
+export async function generateStaticParams() {
+  return getProductStaticParams();
 }
 
 export default async function ProductPage({
@@ -35,25 +42,26 @@ export default async function ProductPage({
   const badges = getProductBadges(product.slug);
 
   return (
-    <div className="mx-auto grid w-full max-w-6xl gap-10 px-4 py-10">
-      <section className="grid gap-8 lg:grid-cols-[1.08fr_0.92fr] lg:items-start">
-        <div className="overflow-hidden rounded-[1.75rem] border border-stone-300 bg-[#fffaf0] shadow-xl shadow-emerald-950/10">
+    <div className="mx-auto grid w-full max-w-6xl gap-8 px-4 py-7 sm:py-10">
+      <section className="grid gap-6 lg:grid-cols-[1.05fr_0.72fr] lg:items-start">
+        <div className="topo-surface overflow-hidden rounded-[1.5rem] border border-stone-300/80 bg-[#f8f3e8] p-5 shadow-sm">
           <Image
             src={product.imageUrl}
             alt={product.name}
             width={960}
             height={720}
             priority
-            className="aspect-[4/3] w-full object-cover"
+            sizes="(min-width: 1024px) 58vw, 100vw"
+            className="aspect-[4/3] w-full object-contain drop-shadow-[0_20px_28px_rgba(15,23,42,0.14)]"
           />
         </div>
-        <div className="grid gap-6 rounded-[1.75rem] border border-stone-300 bg-[#fffaf0] p-6 shadow-sm">
+        <div className="grid gap-5 rounded-[1.5rem] border border-stone-300/80 bg-[#fffaf0] p-5 shadow-sm lg:sticky lg:top-24">
           <div className="grid gap-3">
             <div className="flex flex-wrap gap-2">
               {badges.map((badge) => (
                 <span
                   key={badge}
-                  className="rounded-full border border-emerald-900/15 bg-emerald-950/5 px-3 py-1 text-xs font-bold uppercase tracking-wide text-emerald-900"
+                  className="rounded-full border border-emerald-900/15 bg-emerald-950/5 px-3 py-1 text-[11px] font-black uppercase tracking-[0.15em] text-emerald-900"
                 >
                   {badge}
                 </span>
@@ -79,14 +87,24 @@ export default async function ProductPage({
               priceCents: product.priceCents,
             }}
           />
-          <div className="rounded-2xl border border-amber-700/20 bg-amber-50 px-4 py-4">
-            <p className="text-xs font-bold uppercase tracking-wide text-amber-800">
-              Pense pour
+          <div className="rounded-xl border border-[#b7652c]/25 bg-[#fff6e6] px-4 py-4">
+            <p className="text-xs font-black uppercase tracking-[0.16em] text-[#8b4a24]">
+              Pensé pour le terrain
             </p>
             <p className="mt-2 text-sm leading-6 text-slate-700">
               {getProductUse(product.slug)}
             </p>
           </div>
+          <dl className="grid grid-cols-3 gap-2 border-t border-stone-200 pt-4 text-center">
+            {["léger", "compact", "fiable"].map((value) => (
+              <div key={value} className="rounded-lg bg-stone-100/80 px-2 py-2">
+                <dt className="sr-only">Atout</dt>
+                <dd className="text-[11px] font-black uppercase tracking-[0.14em] text-slate-600">
+                  {value}
+                </dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
       <ProductTabs

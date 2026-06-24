@@ -1,16 +1,16 @@
 import { AdminProductTable } from "@/features/admin/components/AdminProductTable";
-import { getProducts } from "@/features/catalog/queries";
+import { getAdminProducts } from "@/features/catalog/queries";
 
 export default async function AdminProductsPage() {
-  const products = await getProducts();
+  const products = await getAdminProducts();
 
   return (
     <section className="grid gap-6">
-      <div className="grid gap-2">
+      <div className="grid gap-2 rounded-xl border border-slate-800 bg-slate-900/60 p-5">
         <h2 className="text-2xl font-black text-white">Produits outdoor</h2>
         <p className="text-sm leading-6 text-slate-300">
-          Lecture serveur du catalogue Summit Supply via Prisma, sans action de
-          creation, modification ou suppression.
+          Vue interne du catalogue Summit Supply. Consultation uniquement,
+          conforme au périmètre Jour 1.
         </p>
       </div>
       <div className="overflow-x-auto">
