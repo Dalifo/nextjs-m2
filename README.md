@@ -1,5 +1,33 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## Jour 2 - Data Fetching & Rendering
+
+Commandes principales :
+
+```bash
+pnpm prisma generate
+pnpm prisma migrate dev --name day2_rendering
+pnpm prisma db seed
+pnpm typecheck
+pnpm lint
+pnpm build
+pnpm start
+```
+
+Routes principales :
+
+- `/rendering`
+- `/rendering/static/products/tente-ultralight-1-place`
+- `/rendering/isr/products/tente-ultralight-1-place`
+- `/rendering/dynamic/products/tente-ultralight-1-place`
+- `/streaming/products/tente-ultralight-1-place`
+- `/cache-demo`
+- `/parallel/products/tente-ultralight-1-place`
+- `/ppr/products/tente-ultralight-1-place`
+- `/performance/primes`
+
+Documentation detaillee : [`docs/day-2-rendering.md`](docs/day-2-rendering.md).
+
 ## Getting Started
 
 First, run the development server:
