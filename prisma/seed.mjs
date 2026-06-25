@@ -106,12 +106,81 @@ const products = [
 ];
 
 async function main() {
+  await prisma.cartItem.deleteMany();
+  await prisma.cart.deleteMany();
+  await prisma.similarProduct.deleteMany();
   await prisma.product.deleteMany();
 
+  const createdProducts = new Map();
+
   for (const product of products) {
-    await prisma.product.create({
+    const createdProduct = await prisma.product.create({
       data: product,
     });
+
+    createdProducts.set(product.slug, createdProduct);
+  }
+
+  const similarProductsBySlug = {
+    "tente-ultralight-1-place": [
+      "sac-couchage-3-saisons",
+      "matelas-gonflable-isole",
+      "lampe-frontale-rechargeable",
+    ],
+    "sac-couchage-3-saisons": [
+      "tente-ultralight-1-place",
+      "matelas-gonflable-isole",
+      "sac-dos-45l",
+    ],
+    "filtre-eau-compact": [
+      "rechaud-titane",
+      "sac-dos-45l",
+      "lampe-frontale-rechargeable",
+    ],
+    "rechaud-titane": [
+      "filtre-eau-compact",
+      "sac-dos-45l",
+      "lampe-frontale-rechargeable",
+    ],
+    "sac-dos-45l": [
+      "veste-impermeable-compressible",
+      "filtre-eau-compact",
+      "sac-couchage-3-saisons",
+    ],
+    "matelas-gonflable-isole": [
+      "sac-couchage-3-saisons",
+      "tente-ultralight-1-place",
+      "lampe-frontale-rechargeable",
+    ],
+    "lampe-frontale-rechargeable": [
+      "filtre-eau-compact",
+      "rechaud-titane",
+      "veste-impermeable-compressible",
+    ],
+    "veste-impermeable-compressible": [
+      "sac-dos-45l",
+      "lampe-frontale-rechargeable",
+      "tente-ultralight-1-place",
+    ],
+  };
+
+  for (const [slug, similarSlugs] of Object.entries(similarProductsBySlug)) {
+    const product = createdProducts.get(slug);
+
+    for (const similarSlug of similarSlugs) {
+      const similarProduct = createdProducts.get(similarSlug);
+
+      if (!product || !similarProduct) {
+        continue;
+      }
+
+      await prisma.similarProduct.create({
+        data: {
+          productId: product.id,
+          similarProductId: similarProduct.id,
+        },
+      });
+    }
   }
 }
 

@@ -2,6 +2,8 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { AddToCartButton } from "@/features/catalog/components/AddToCartButton";
 import { ProductTabs } from "@/features/catalog/components/ProductTabs";
+import { SimilarProducts } from "@/features/catalog/components/SimilarProducts";
+import { SponsoredProducts } from "@/features/sponsored/components/SponsoredProducts";
 import {
   getProductBadges,
   getProductUse,
@@ -113,6 +115,8 @@ export default async function ProductPage({
         description={product.description}
         specifications={product.specifications}
       />
+      <SimilarProducts slug={product.slug} />
+      <SponsoredProducts title="Sponsorises avec cette fiche" />
     </div>
   );
 }

@@ -1,6 +1,5 @@
 import Link from "next/link";
-import { CartProvider } from "@/features/cart/CartProvider";
-import { CartSummary } from "@/features/cart/CartSummary";
+import { CartSummaryServer } from "@/features/cart/components/CartSummaryServer";
 
 type ShopLayoutProps = {
   children: React.ReactNode;
@@ -8,8 +7,7 @@ type ShopLayoutProps = {
 
 export default function ShopLayout({ children }: ShopLayoutProps) {
   return (
-    <CartProvider>
-      <div className="flex min-h-screen flex-col bg-[#f5f1e8]">
+    <div className="flex min-h-screen flex-col bg-[#f5f1e8]">
         <header className="sticky top-0 z-20 border-b border-stone-300/70 bg-[#f5f1e8]/95 backdrop-blur-sm">
           <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-3 px-4 py-3">
             <div className="flex min-w-0 items-center gap-5">
@@ -38,7 +36,7 @@ export default function ShopLayout({ children }: ShopLayoutProps) {
                 </Link>
               </nav>
             </div>
-            <CartSummary />
+            <CartSummaryServer />
           </div>
         </header>
         <main className="flex-1">{children}</main>
@@ -48,7 +46,6 @@ export default function ShopLayout({ children }: ShopLayoutProps) {
             <span>Matériel léger pour montagne, trail et bivouac</span>
           </div>
         </footer>
-      </div>
-    </CartProvider>
+    </div>
   );
 }
