@@ -34,6 +34,18 @@ Les produits Prisma, similaires et sponsorises sont lus en Server Components.
 Cela evite un fetch client inutile, reduit le JavaScript envoye au navigateur et
 permet d'utiliser les strategies de cache Next directement au niveau serveur.
 
+## Fallback GraphQL sponsorise
+
+La source GraphQL externe peut etre indisponible ou renvoyer du HTML au lieu de
+JSON, par exemple une page GraphiQL, une erreur proxy ou une 404. Le fetch
+serveur valide donc `response.ok` et le header `content-type` avant de parser le
+JSON. Si la source ne repond pas correctement, le projet affiche des produits
+sponsorises locaux de demonstration et logge la bascule cote serveur.
+
+Le but du TP est de demontrer `fetch`, les strategies de cache, `revalidateTag`
+et un fallback robuste, pas de faire dependre la demo d'un service externe
+fragile.
+
 ## Tester le TTFB
 
 Executer `pnpm build` puis `pnpm start`, ouvrir l'onglet Network, charger les
@@ -67,8 +79,8 @@ globale reste desactivee et la route PPR est gardee comme exercice isole avec
 
 ## Limites connues
 
-- L'endpoint GraphQL externe peut etre indisponible; l'UI affiche alors un
-  fallback et le build reste valide.
+- L'endpoint GraphQL externe peut etre indisponible ou repondre en HTML; l'UI
+  affiche alors des produits sponsorises locaux et le build reste valide.
 - Le panier serveur est volontairement minimal : cookie de session local, ajout
   uniquement, pas de checkout ni paiement.
 - `cacheComponents` n'est pas active globalement dans ce projet car elle casse
