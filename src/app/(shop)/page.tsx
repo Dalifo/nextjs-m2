@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ProductGrid } from "@/features/catalog/components/ProductGrid";
 import { getProductList } from "@/features/catalog/queries";
+import { SponsoredProducts } from "@/features/sponsored/components/SponsoredProducts";
 
 export default async function HomePage() {
   const products = await getProductList();
@@ -105,6 +106,8 @@ export default async function HomePage() {
         </div>
         <ProductGrid products={products} />
       </section>
+
+      <SponsoredProducts />
     </div>
   );
 }
