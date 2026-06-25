@@ -19,7 +19,7 @@ export default function ShopLayout({ children }: ShopLayoutProps) {
                 </span>
                 <span className="grid min-w-0 gap-0.5">
                   <span className="truncate text-sm font-black uppercase tracking-[0.16em] sm:text-base">
-                    Summit Supply
+                    My suppa store
                   </span>
                   <span className="hidden text-[11px] font-semibold text-emerald-900/65 sm:block">
                     Trekking léger et bivouac
@@ -44,7 +44,7 @@ export default function ShopLayout({ children }: ShopLayoutProps) {
         <main className="flex-1">{children}</main>
         <footer className="border-t border-stone-300/70 bg-[#ede5d6]">
           <div className="mx-auto flex w-full max-w-6xl flex-col gap-2 px-4 py-5 text-sm text-slate-600 sm:flex-row sm:items-center sm:justify-between">
-            <span>Summit Supply - sélection outdoor Jour 1</span>
+            <span>My suppa store - sélection outdoor Jour 1</span>
             <span>Matériel léger pour montagne, trail et bivouac</span>
           </div>
         </footer>

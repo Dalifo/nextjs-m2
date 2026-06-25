@@ -8,10 +8,10 @@ export default function NotFound() {
           Produit introuvable
         </p>
         <h1 className="mt-3 text-3xl font-black text-slate-950">
-          Cette reference Summit Supply n&apos;existe pas.
+          Cette référence My suppa store n&apos;existe pas.
         </h1>
         <p className="mt-3 text-sm leading-6 text-slate-600">
-          Le produit demande n&apos;est pas disponible dans le catalogue.
+          Le produit demandé n&apos;est pas disponible dans le catalogue.
         </p>
       </div>
       <Link

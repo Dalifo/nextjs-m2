@@ -45,3 +45,6 @@ next-env.d.ts
 # prisma
 /dev.db
 /dev.db-journal
+
+# course material
+Formation-Nextjs-Jour-2.pdf

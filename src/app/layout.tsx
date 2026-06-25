@@ -9,7 +9,7 @@ const supaSans = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Summit Supply",
+  title: "My suppa store",
   description: "\u00c9quipement l\u00e9ger pour randonn\u00e9es s\u00e9rieuses.",
 };
 

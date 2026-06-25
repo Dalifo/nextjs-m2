@@ -11,7 +11,7 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
         <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-4 py-4">
           <div>
             <p className="text-xs font-black uppercase tracking-[0.22em] text-[#d69b5f]">
-              Summit Supply Admin
+              My suppa store Admin
             </p>
             <h1 className="text-xl font-black">Catalogue outdoor</h1>
           </div>

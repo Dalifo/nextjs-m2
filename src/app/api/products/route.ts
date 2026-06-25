@@ -10,7 +10,7 @@ type RateLimitBucket = {
   resetAt: number;
 };
 
-// Protection pedagogique legere, locale a l'instance, pas une solution distribuee de production.
+// Protection pédagogique légère, locale à l'instance, pas une solution distribuée de production.
 const rateLimitBuckets = new Map<string, RateLimitBucket>();
 
 function getClientIp(request: NextRequest) {

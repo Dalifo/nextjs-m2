@@ -17,7 +17,7 @@ export default async function HomePage() {
             </div>
             <div className="grid gap-3">
               <h1 className="max-w-2xl text-4xl font-black leading-[1.02] text-slate-950 sm:text-5xl">
-                Summit Supply
+                My suppa store
               </h1>
               <p className="max-w-2xl text-lg font-semibold leading-7 text-emerald-950 sm:text-xl">
                 L&apos;essentiel pour marcher loin, dormir léger et garder le
@@ -51,7 +51,7 @@ export default async function HomePage() {
             </div>
             <Image
               src="/products/tente-ultralight.svg"
-              alt="Tente ultralight Summit Supply"
+              alt="Tente ultralight My suppa store"
               width={720}
               height={520}
               priority
@@ -64,16 +64,16 @@ export default async function HomePage() {
       <section className="grid gap-4 md:grid-cols-3">
         {[
           [
-            "Selection courte",
-            "Des essentiels lisibles pour composer un sac coherent.",
+            "Sélection courte",
+            "Des essentiels lisibles pour composer un sac cohérent.",
           ],
           [
-            "Poids maitrise",
-            "Des formats compacts pour garder de l'energie sur la trace.",
+            "Poids maîtrisé",
+            "Des formats compacts pour garder de l'énergie sur la trace.",
           ],
           [
-            "Terrain reel",
-            "Des fiches sobres, utiles et orientees usage outdoor.",
+            "Terrain réel",
+            "Des fiches sobres, utiles et orientées usage outdoor.",
           ],
         ].map(([title, text]) => (
           <div
@@ -99,7 +99,7 @@ export default async function HomePage() {
             </h2>
           </div>
           <p className="max-w-xl text-sm leading-6 text-slate-600">
-            Un mini catalogue outdoor dense, lisible et centre sur les pieces
+            Un mini catalogue outdoor dense, lisible et centré sur les pièces
             qui comptent vraiment dans le sac.
           </p>
         </div>

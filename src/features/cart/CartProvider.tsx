@@ -12,6 +12,7 @@ type CartContextValue = {
   itemCount: number;
   totalCents: number;
   addItem: (product: CartProduct) => void;
+  decreaseItem: (productId: string) => void;
 };
 
 export const CartContext = createContext<CartContextValue | null>(null);
@@ -50,6 +51,21 @@ export function CartProvider({ children }: CartProviderProps) {
               : item,
           );
         });
+      },
+      decreaseItem(productId) {
+        setItems((currentItems) =>
+          currentItems.flatMap((item) => {
+            if (item.id !== productId) {
+              return [item];
+            }
+
+            if (item.quantity <= 1) {
+              return [];
+            }
+
+            return [{ ...item, quantity: item.quantity - 1 }];
+          }),
+        );
       },
     };
   }, [items]);

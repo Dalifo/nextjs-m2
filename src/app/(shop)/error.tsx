@@ -10,7 +10,7 @@ export default function ErrorPage({ error, reset }: ErrorPageProps) {
     <div className="mx-auto grid w-full max-w-3xl gap-5 px-4 py-12">
       <div className="topo-surface rounded-[1.5rem] border border-stone-300/80 bg-[#fffaf0] p-6 shadow-sm">
         <p className="text-xs font-black uppercase tracking-[0.18em] text-red-700">
-          Summit Supply
+          My suppa store
         </p>
         <h1 className="mt-3 text-3xl font-black text-slate-950">
           Impossible d&apos;afficher cette page.
