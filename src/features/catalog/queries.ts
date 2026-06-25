@@ -78,6 +78,48 @@ export function getProductBySlug(slug: string) {
   return getCachedProductBySlug(slug);
 }
 
+export async function getProductBySlugUncached(slug: string) {
+  return prisma.product.findUnique({
+    where: { slug },
+    select: productDetailSelect,
+  });
+}
+
+export async function getProductBySlugMeasured(
+  slug: string,
+  options: { cached?: boolean } = {},
+) {
+  const start = performance.now();
+  const product =
+    options.cached === false
+      ? await getProductBySlugUncached(slug)
+      : await getProductBySlug(slug);
+  const durationMs = performance.now() - start;
+
+  return { product, durationMs };
+}
+
+export async function getSimilarProducts(slug: string) {
+  const product = await prisma.product.findUnique({
+    where: { slug },
+    select: {
+      similarProducts: {
+        orderBy: { createdAt: "asc" },
+        take: 3,
+        select: {
+          similarProduct: {
+            select: productListSelect,
+          },
+        },
+      },
+    },
+  });
+
+  return (
+    product?.similarProducts.map((relation) => relation.similarProduct) ?? []
+  );
+}
+
 export async function getProductStaticParams() {
   const products = await getProductSlugs();
 
