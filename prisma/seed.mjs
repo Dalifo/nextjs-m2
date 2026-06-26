@@ -1,5 +1,6 @@
 import { PrismaClient } from "@prisma/client";
 import { PrismaBetterSqlite3 } from "@prisma/adapter-better-sqlite3";
+import bcrypt from "bcryptjs";
 
 const adapter = new PrismaBetterSqlite3({
   url: process.env.DATABASE_URL ?? "file:./dev.db",
@@ -108,8 +109,28 @@ const products = [
 async function main() {
   await prisma.cartItem.deleteMany();
   await prisma.cart.deleteMany();
+  await prisma.user.deleteMany();
   await prisma.similarProduct.deleteMany();
   await prisma.product.deleteMany();
+
+  const passwordHash = await bcrypt.hash("Password123!", 12);
+
+  await prisma.user.createMany({
+    data: [
+      {
+        email: "admin@summit.local",
+        name: "Admin Summit",
+        passwordHash,
+        role: "ADMIN",
+      },
+      {
+        email: "user@summit.local",
+        name: "User Summit",
+        passwordHash,
+        role: "USER",
+      },
+    ],
+  });
 
   const createdProducts = new Map();
 
