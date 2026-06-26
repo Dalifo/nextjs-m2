@@ -31,7 +31,7 @@ export const getProducts = unstable_cache(
       select: productDetailSelect,
     }),
   ["summit-supply-products"],
-  { revalidate: 300 },
+  { revalidate: 300, tags: ["products"] },
 );
 
 export const getProductList = unstable_cache(
@@ -41,7 +41,7 @@ export const getProductList = unstable_cache(
       select: productListSelect,
     }),
   ["summit-supply-product-list"],
-  { revalidate: 300 },
+  { revalidate: 300, tags: ["products"] },
 );
 
 export const getAdminProducts = unstable_cache(
@@ -51,7 +51,7 @@ export const getAdminProducts = unstable_cache(
       select: adminProductSelect,
     }),
   ["summit-supply-admin-products"],
-  { revalidate: 300 },
+  { revalidate: 300, tags: ["products"] },
 );
 
 export const getProductSlugs = unstable_cache(
@@ -61,7 +61,7 @@ export const getProductSlugs = unstable_cache(
       select: { slug: true },
     }),
   ["summit-supply-product-slugs"],
-  { revalidate: 300 },
+  { revalidate: 300, tags: ["products"] },
 );
 
 const getCachedProductBySlug = unstable_cache(
@@ -71,7 +71,7 @@ const getCachedProductBySlug = unstable_cache(
       select: productDetailSelect,
     }),
   ["summit-supply-product-detail"],
-  { revalidate: 300 },
+  { revalidate: 300, tags: ["products"] },
 );
 
 export function getProductBySlug(slug: string) {
@@ -79,6 +79,13 @@ export function getProductBySlug(slug: string) {
 }
 
 export async function getProductBySlugUncached(slug: string) {
+  return prisma.product.findUnique({
+    where: { slug },
+    select: productDetailSelect,
+  });
+}
+
+export async function getProductForEdit(slug: string) {
   return prisma.product.findUnique({
     where: { slug },
     select: productDetailSelect,

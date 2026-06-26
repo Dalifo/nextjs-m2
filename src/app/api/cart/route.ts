@@ -2,6 +2,8 @@ import { randomUUID } from "node:crypto";
 import { NextResponse, type NextRequest } from "next/server";
 import { addProductToCart, CART_COOKIE_NAME } from "@/features/cart/queries";
 
+export const runtime = "nodejs";
+
 export async function POST(request: NextRequest) {
   let body: unknown;
 

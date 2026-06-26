@@ -5,6 +5,8 @@ const CACHE_CONTROL = "public, max-age=60, stale-while-revalidate=300";
 const RATE_LIMIT_WINDOW_MS = 60_000;
 const RATE_LIMIT_MAX_REQUESTS = 60;
 
+export const runtime = "nodejs";
+
 type RateLimitBucket = {
   count: number;
   resetAt: number;
