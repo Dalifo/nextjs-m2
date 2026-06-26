@@ -1,11 +1,19 @@
 import Link from "next/link";
+import { auth } from "@/auth";
+import { logoutAction } from "@/features/auth/actions";
+import { ShopNavigation } from "@/features/auth/components/ShopNavigation";
+import { getUserInitials } from "@/features/auth/utils";
 import { CartSummaryServer } from "@/features/cart/components/CartSummaryServer";
 
 type ShopLayoutProps = {
   children: React.ReactNode;
 };
 
-export default function ShopLayout({ children }: ShopLayoutProps) {
+export default async function ShopLayout({ children }: ShopLayoutProps) {
+  const session = await auth();
+  const user = session?.user;
+  const isAdmin = user?.role === "ADMIN";
+
   return (
     <div className="flex min-h-screen flex-col bg-[#f5f1e8]">
         <header className="sticky top-0 z-20 border-b border-stone-300/70 bg-[#f5f1e8]/95 backdrop-blur-sm">
@@ -24,19 +32,44 @@ export default function ShopLayout({ children }: ShopLayoutProps) {
                   </span>
                 </span>
               </Link>
-              <nav className="hidden items-center gap-4 text-sm font-bold text-slate-600 sm:flex">
-                <Link href="/" className="transition hover:text-emerald-900">
-                  Boutique
-                </Link>
-                <Link
-                  href="/admin/products"
-                  className="transition hover:text-emerald-900"
-                >
-                  Admin
-                </Link>
-              </nav>
+              <ShopNavigation isAdmin={isAdmin} />
             </div>
-            <CartSummaryServer />
+            <div className="flex shrink-0 items-center gap-2">
+              {user ? (
+                <>
+                  <span className="grid h-9 w-9 place-items-center rounded-full bg-emerald-950 text-xs font-black uppercase text-white">
+                    {getUserInitials(user)}
+                  </span>
+                  <span className="hidden text-xs font-bold uppercase tracking-[0.14em] text-slate-500 md:inline">
+                    {user.role}
+                  </span>
+                  <form action={logoutAction}>
+                    <button
+                      type="submit"
+                      className="rounded-full border border-emerald-950/15 px-3 py-2 text-xs font-black text-emerald-950 transition hover:bg-emerald-950 hover:text-white"
+                    >
+                      Deconnexion
+                    </button>
+                  </form>
+                </>
+              ) : (
+                <div className="hidden items-center gap-2 sm:flex">
+                  <Link
+                    href="/login"
+                    className="rounded-full border border-emerald-950/15 px-3 py-2 text-xs font-black text-emerald-950 transition hover:bg-emerald-950 hover:text-white"
+                  >
+                    Connexion
+                  </Link>
+                  <Link
+                    href="/register"
+                    className="rounded-full bg-emerald-950 px-3 py-2 text-xs font-black text-white transition hover:bg-slate-950"
+                  >
+                    Inscription
+                  </Link>
+                </div>
+              )}
+              <CartSummaryServer />
+            </div>
           </div>
         </header>
         <main className="flex-1">{children}</main>
