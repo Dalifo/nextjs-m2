@@ -1,8 +1,10 @@
+import { auth } from "@/auth";
 import { AdminProductTable } from "@/features/admin/components/AdminProductTable";
 import { getAdminProducts } from "@/features/catalog/queries";
 
 export default async function AdminProductsPage() {
-  const products = await getAdminProducts();
+  const [session, products] = await Promise.all([auth(), getAdminProducts()]);
+  const canEdit = session?.user?.role === "ADMIN";
 
   return (
     <section className="grid gap-6">
@@ -14,7 +16,7 @@ export default async function AdminProductsPage() {
         </p>
       </div>
       <div className="overflow-x-auto">
-        <AdminProductTable products={products} />
+        <AdminProductTable products={products} canEdit={canEdit} />
       </div>
     </section>
   );
