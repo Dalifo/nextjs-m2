@@ -2,11 +2,11 @@ import { getToken } from "next-auth/jwt";
 import { NextResponse, type NextRequest } from "next/server";
 import {
   AB_PREFETCH_COOKIE,
+  type AbPrefetchVariant,
   ADMIN_EDIT_INDEX_PATH,
   ADMIN_PRODUCTS_PATH,
+  isAbPrefetchVariant,
 } from "@/features/auth/constants";
-
-type AbVariant = "A" | "B";
 
 function isAdminEditPath(pathname: string) {
   return (
@@ -16,13 +16,13 @@ function isAdminEditPath(pathname: string) {
   );
 }
 
-function getForcedVariant(request: NextRequest): AbVariant | null {
+function getForcedVariant(request: NextRequest): AbPrefetchVariant | null {
   const forcedVariant = request.nextUrl.searchParams.get("ab_prefetch");
 
-  return forcedVariant === "A" || forcedVariant === "B" ? forcedVariant : null;
+  return isAbPrefetchVariant(forcedVariant) ? forcedVariant : null;
 }
 
-function getVariant(request: NextRequest): AbVariant {
+function getVariant(request: NextRequest): AbPrefetchVariant {
   const forcedVariant = getForcedVariant(request);
 
   if (forcedVariant) {
@@ -31,7 +31,7 @@ function getVariant(request: NextRequest): AbVariant {
 
   const cookieVariant = request.cookies.get(AB_PREFETCH_COOKIE)?.value;
 
-  if (cookieVariant === "A" || cookieVariant === "B") {
+  if (isAbPrefetchVariant(cookieVariant)) {
     return cookieVariant;
   }
 
@@ -41,7 +41,7 @@ function getVariant(request: NextRequest): AbVariant {
 function setAbCookie(
   request: NextRequest,
   response: NextResponse,
-  variant: AbVariant,
+  variant: AbPrefetchVariant,
 ) {
   response.cookies.set(AB_PREFETCH_COOKIE, variant, {
     httpOnly: false,
