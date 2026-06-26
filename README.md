@@ -28,6 +28,37 @@ Routes principales :
 
 Documentation detaillee : [`docs/day-2-rendering.md`](docs/day-2-rendering.md).
 
+## Jour 3 - Navigation, Actions & Mutations
+
+Commandes principales :
+
+```bash
+pnpm prisma generate
+pnpm prisma migrate dev --name day3_auth_actions
+pnpm prisma db seed
+pnpm typecheck
+pnpm lint
+pnpm build
+pnpm start
+```
+
+Routes principales :
+
+- `/login`
+- `/register`
+- `/admin/products`
+- `/admin/products/edit`
+- `/admin/products/tente-ultralight-1-place/edit`
+- `/products/tente-ultralight-1-place?ab_prefetch=A`
+- `/products/tente-ultralight-1-place?ab_prefetch=B`
+
+Comptes de test :
+
+- `admin@summit.local` / `Password123!` / `ADMIN`
+- `user@summit.local` / `Password123!` / `USER`
+
+Documentation detaillee : [`docs/day-3-actions-auth.md`](docs/day-3-actions-auth.md).
+
 ## Getting Started
 
 First, run the development server:
