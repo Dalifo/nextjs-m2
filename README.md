@@ -59,6 +59,52 @@ Comptes de test :
 
 Documentation detaillee : [`docs/day-3-actions-auth.md`](docs/day-3-actions-auth.md).
 
+## Jour 4 - Production Ready
+
+Commandes principales :
+
+```bash
+pnpm prisma generate
+pnpm typecheck
+pnpm lint
+pnpm test
+pnpm build
+pnpm test:e2e
+pnpm analyze
+pnpm start
+```
+
+Routes principales :
+
+- `/production/env`
+- `/production/debug`
+- `/`
+- `/products/tente-ultralight-1-place`
+- `/login`
+- `/admin/products`
+
+Fonctions ajoutees :
+
+- Web Vitals en console avec `[web-vitals]`
+- metadata globales, home et produit dynamique
+- variables d'environnement publiques/serveur documentees
+- headers securite et CSP report-only
+- manifest PWA, icones et service worker
+- switch langue FR/EN par cookie `NEXT_LOCALE`
+- tests Vitest, React Testing Library et Playwright
+
+Test PWA :
+
+```bash
+pnpm build
+pnpm start
+```
+
+Puis verifier Chrome DevTools > Application > Manifest, Service Workers et Cache Storage.
+
+Documentation detaillee : [`docs/day-4-production-ready.md`](docs/day-4-production-ready.md).
+Audit : [`docs/performance-audit.md`](docs/performance-audit.md).
+
 ## Getting Started
 
 First, run the development server:
