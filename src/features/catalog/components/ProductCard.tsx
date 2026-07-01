@@ -9,6 +9,7 @@ import { PrefetchLink } from "./PrefetchLink";
 type ProductCardProps = {
   product: ProductListItem;
   abVariant: "A" | "B";
+  detailsLabel?: string;
 };
 
 type ProductLinkProps = {
@@ -39,7 +40,11 @@ function ProductLink({
   );
 }
 
-export function ProductCard({ product, abVariant }: ProductCardProps) {
+export function ProductCard({
+  product,
+  abVariant,
+  detailsLabel = "Details",
+}: ProductCardProps) {
   const badges = getProductBadges(product.slug);
   const href = `/products/${product.slug}`;
 
@@ -92,7 +97,7 @@ export function ProductCard({ product, abVariant }: ProductCardProps) {
             abVariant={abVariant}
             className="rounded-full border border-emerald-950/15 px-3.5 py-2 text-sm font-black text-emerald-950 transition hover:bg-emerald-950 hover:text-white"
           >
-            Details
+            {detailsLabel}
           </ProductLink>
         </div>
       </div>

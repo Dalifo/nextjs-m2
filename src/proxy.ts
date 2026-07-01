@@ -7,6 +7,7 @@ import {
   ADMIN_PRODUCTS_PATH,
   isAbPrefetchVariant,
 } from "@/features/auth/constants";
+import { getLocaleFromAcceptLanguage, LOCALE_COOKIE } from "@/i18n/config";
 
 function isAdminEditPath(pathname: string) {
   return (
@@ -52,6 +53,24 @@ function setAbCookie(
   });
 }
 
+function setLocaleCookieIfMissing(request: NextRequest, response: NextResponse) {
+  if (request.cookies.has(LOCALE_COOKIE)) {
+    return;
+  }
+
+  const locale = getLocaleFromAcceptLanguage(
+    request.headers.get("accept-language"),
+  );
+
+  response.cookies.set(LOCALE_COOKIE, locale, {
+    httpOnly: false,
+    sameSite: "lax",
+    path: "/",
+    maxAge: 60 * 60 * 24 * 365,
+    secure: request.nextUrl.protocol === "https:",
+  });
+}
+
 export async function proxy(request: NextRequest) {
   const variant = getVariant(request);
 
@@ -70,6 +89,7 @@ export async function proxy(request: NextRequest) {
 
       const response = NextResponse.redirect(loginUrl);
       setAbCookie(request, response, variant);
+      setLocaleCookieIfMissing(request, response);
 
       return response;
     }
@@ -77,6 +97,7 @@ export async function proxy(request: NextRequest) {
 
   const response = NextResponse.next();
   setAbCookie(request, response, variant);
+  setLocaleCookieIfMissing(request, response);
 
   return response;
 }

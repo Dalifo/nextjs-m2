@@ -5,10 +5,15 @@ import { useState, useTransition } from "react";
 
 type AddToServerCartButtonProps = {
   productId: string;
+  labels?: {
+    add: string;
+    adding: string;
+  };
 };
 
 export function AddToServerCartButton({
   productId,
+  labels = { add: "Ajouter au panier", adding: "Ajout..." },
 }: AddToServerCartButtonProps) {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
@@ -43,7 +48,7 @@ export function AddToServerCartButton({
         disabled={isPending}
         className="rounded-full bg-[#b7652c] px-6 py-3 text-sm font-black text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-[#9f5527] disabled:cursor-wait disabled:opacity-70"
       >
-        {isPending ? "Ajout..." : "Ajouter au panier"}
+        {isPending ? labels.adding : labels.add}
       </button>
       {error ? (
         <p className="text-xs font-bold text-red-700" role="status">

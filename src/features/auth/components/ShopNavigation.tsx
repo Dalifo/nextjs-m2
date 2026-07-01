@@ -5,6 +5,10 @@ import { usePathname } from "next/navigation";
 
 type ShopNavigationProps = {
   isAdmin: boolean;
+  labels?: {
+    shop: string;
+    admin: string;
+  };
 };
 
 const baseLinkClass = "transition hover:text-emerald-900";
@@ -14,20 +18,21 @@ function getLinkClass(isActive: boolean) {
   return `${baseLinkClass} ${isActive ? activeLinkClass : ""}`;
 }
 
-export function ShopNavigation({ isAdmin }: ShopNavigationProps) {
+export function ShopNavigation({ isAdmin, labels }: ShopNavigationProps) {
   const pathname = usePathname();
+  const navigationLabels = labels ?? { shop: "Boutique", admin: "Admin" };
 
   return (
     <nav className="hidden items-center gap-4 text-sm font-bold text-slate-600 sm:flex">
       <Link href="/" className={getLinkClass(pathname === "/")}>
-        Boutique
+        {navigationLabels.shop}
       </Link>
       {isAdmin ? (
         <Link
           href="/admin/products/edit"
           className={getLinkClass(pathname.startsWith("/admin"))}
         >
-          Admin
+          {navigationLabels.admin}
         </Link>
       ) : null}
     </nav>

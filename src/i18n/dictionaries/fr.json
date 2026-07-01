@@ -1,0 +1,62 @@
+{
+  "nav": {
+    "shop": "Boutique",
+    "admin": "Admin",
+    "login": "Connexion",
+    "register": "Inscription",
+    "logout": "Deconnexion",
+    "backToShop": "Retour boutique"
+  },
+  "footer": {
+    "baseline": "Summit Supply - selection outdoor Jour 4",
+    "details": "Materiel leger pour montagne, trail et bivouac"
+  },
+  "home": {
+    "eyebrow": "Trekking leger",
+    "title": "Summit Supply",
+    "subtitle": "L'essentiel pour marcher loin, dormir leger et garder le rythme.",
+    "description": "Une selection courte de materiel outdoor pour bivouac, montagne et sorties rapides, sans surcharge ni promesse inutile.",
+    "cta": "Explorer le catalogue",
+    "count": "8 essentiels terrain",
+    "catalogEyebrow": "Catalogue",
+    "catalogTitle": "Essentiels de montagne",
+    "catalogDescription": "Un mini catalogue outdoor dense, lisible et centre sur les pieces qui comptent vraiment dans le sac.",
+    "featureSelectionTitle": "Selection courte",
+    "featureSelectionText": "Des essentiels lisibles pour composer un sac coherent.",
+    "featureWeightTitle": "Poids maitrise",
+    "featureWeightText": "Des formats compacts pour garder de l'energie sur la trace.",
+    "featureFieldTitle": "Terrain reel",
+    "featureFieldText": "Des fiches sobres, utiles et orientees usage outdoor.",
+    "pack": "Pack bivouac"
+  },
+  "product": {
+    "sheet": "Fiche terrain",
+    "fieldUse": "Pense pour le terrain",
+    "assets": ["leger", "compact", "fiable"],
+    "details": "Details",
+    "addToCart": "Ajouter au panier",
+    "adding": "Ajout...",
+    "sponsoredTitle": "Sponsorises avec cette fiche"
+  },
+  "auth": {
+    "loginEyebrow": "Espace Summit",
+    "loginTitle": "Connexion",
+    "loginDescription": "Accedez aux fonctions reservees aux comptes Summit Supply.",
+    "registerEyebrow": "Nouveau compte",
+    "registerTitle": "Inscription",
+    "registerDescription": "Creez un compte utilisateur pour tester le flux auth du Jour 3.",
+    "email": "Email",
+    "password": "Mot de passe",
+    "name": "Nom",
+    "signIn": "Connexion",
+    "signingIn": "Connexion...",
+    "createAccount": "Creer le compte",
+    "creatingAccount": "Creation...",
+    "noAccount": "Pas encore de compte ?",
+    "hasAccount": "Deja inscrit ?"
+  },
+  "admin": {
+    "title": "Catalogue outdoor",
+    "eyebrow": "Summit Supply Admin"
+  }
+}

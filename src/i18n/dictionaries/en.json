@@ -1,0 +1,62 @@
+{
+  "nav": {
+    "shop": "Shop",
+    "admin": "Admin",
+    "login": "Sign in",
+    "register": "Register",
+    "logout": "Sign out",
+    "backToShop": "Back to shop"
+  },
+  "footer": {
+    "baseline": "Summit Supply - day 4 outdoor selection",
+    "details": "Lightweight gear for mountains, trail and bivouac"
+  },
+  "home": {
+    "eyebrow": "Light trekking",
+    "title": "Summit Supply",
+    "subtitle": "The essentials for walking farther, sleeping lighter and keeping pace.",
+    "description": "A focused selection of outdoor gear for bivouac, mountains and fast trips, without overload or empty promises.",
+    "cta": "Explore the catalog",
+    "count": "8 field essentials",
+    "catalogEyebrow": "Catalog",
+    "catalogTitle": "Mountain essentials",
+    "catalogDescription": "A dense, readable outdoor mini catalog focused on the pieces that really matter in the pack.",
+    "featureSelectionTitle": "Focused selection",
+    "featureSelectionText": "Readable essentials to build a coherent pack.",
+    "featureWeightTitle": "Controlled weight",
+    "featureWeightText": "Compact formats to save energy on the trail.",
+    "featureFieldTitle": "Field ready",
+    "featureFieldText": "Clear, useful product sheets oriented toward outdoor use.",
+    "pack": "Bivouac pack"
+  },
+  "product": {
+    "sheet": "Field sheet",
+    "fieldUse": "Built for the field",
+    "assets": ["light", "compact", "reliable"],
+    "details": "Details",
+    "addToCart": "Add to cart",
+    "adding": "Adding...",
+    "sponsoredTitle": "Sponsored with this product"
+  },
+  "auth": {
+    "loginEyebrow": "Summit area",
+    "loginTitle": "Sign in",
+    "loginDescription": "Access the features reserved for Summit Supply accounts.",
+    "registerEyebrow": "New account",
+    "registerTitle": "Register",
+    "registerDescription": "Create a user account to test the Day 3 auth flow.",
+    "email": "Email",
+    "password": "Password",
+    "name": "Name",
+    "signIn": "Sign in",
+    "signingIn": "Signing in...",
+    "createAccount": "Create account",
+    "creatingAccount": "Creating...",
+    "noAccount": "No account yet?",
+    "hasAccount": "Already registered?"
+  },
+  "admin": {
+    "title": "Outdoor catalog",
+    "eyebrow": "Summit Supply Admin"
+  }
+}

@@ -3,8 +3,12 @@ import { AddToServerCartButton } from "@/features/cart/actions-client/AddToServe
 
 type AddToCartButtonProps = {
   product: CartProduct;
+  labels?: {
+    add: string;
+    adding: string;
+  };
 };
 
-export function AddToCartButton({ product }: AddToCartButtonProps) {
-  return <AddToServerCartButton productId={product.id} />;
+export function AddToCartButton({ product, labels }: AddToCartButtonProps) {
+  return <AddToServerCartButton productId={product.id} labels={labels} />;
 }
