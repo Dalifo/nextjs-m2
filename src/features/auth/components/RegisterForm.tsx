@@ -6,7 +6,31 @@ import { registerAction, type AuthActionState } from "../actions";
 
 const initialState: AuthActionState = {};
 
-export function RegisterForm() {
+type RegisterFormLabels = {
+  name: string;
+  email: string;
+  password: string;
+  createAccount: string;
+  creatingAccount: string;
+  hasAccount: string;
+  login: string;
+};
+
+type RegisterFormProps = {
+  labels?: RegisterFormLabels;
+};
+
+const defaultLabels: RegisterFormLabels = {
+  name: "Nom",
+  email: "Email",
+  password: "Mot de passe",
+  createAccount: "Creer le compte",
+  creatingAccount: "Creation...",
+  hasAccount: "Deja inscrit ?",
+  login: "Connexion",
+};
+
+export function RegisterForm({ labels = defaultLabels }: RegisterFormProps) {
   const [state, formAction, pending] = useActionState(
     registerAction,
     initialState,
@@ -21,7 +45,7 @@ export function RegisterForm() {
       ) : null}
 
       <label className="grid gap-2 text-sm font-bold text-slate-700">
-        Nom
+        {labels.name}
         <input
           name="name"
           type="text"
@@ -36,7 +60,7 @@ export function RegisterForm() {
       </label>
 
       <label className="grid gap-2 text-sm font-bold text-slate-700">
-        Email
+        {labels.email}
         <input
           name="email"
           type="email"
@@ -52,7 +76,7 @@ export function RegisterForm() {
       </label>
 
       <label className="grid gap-2 text-sm font-bold text-slate-700">
-        Mot de passe
+        {labels.password}
         <input
           name="password"
           type="password"
@@ -73,13 +97,13 @@ export function RegisterForm() {
         disabled={pending}
         className="rounded-full bg-emerald-950 px-5 py-3 text-sm font-black text-white shadow-sm transition hover:bg-slate-950 disabled:cursor-not-allowed disabled:opacity-65"
       >
-        {pending ? "Creation..." : "Creer le compte"}
+        {pending ? labels.creatingAccount : labels.createAccount}
       </button>
 
       <p className="text-sm text-slate-600">
-        Deja inscrit ?{" "}
+        {labels.hasAccount}{" "}
         <Link href="/login" className="font-black text-emerald-950">
-          Connexion
+          {labels.login}
         </Link>
       </p>
     </form>

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { AddToCartButton } from "@/features/catalog/components/AddToCartButton";
 import { ProductTabs } from "@/features/catalog/components/ProductTabs";
@@ -12,6 +13,8 @@ import {
   getProductBySlug,
   getProductStaticParams,
 } from "@/features/catalog/queries";
+import { getDictionary } from "@/i18n/get-dictionary";
+import { getLocale } from "@/i18n/get-locale";
 import { formatPrice } from "@/lib/format";
 
 type ProductPageProps = {
@@ -25,8 +28,54 @@ function getActiveTab(tab: string | string[] | undefined) {
   return value === "specifications" ? "specifications" : "description";
 }
 
+function truncateDescription(value: string, maxLength = 155) {
+  if (value.length <= maxLength) {
+    return value;
+  }
+
+  return `${value.slice(0, maxLength - 1).trim()}...`;
+}
+
 export async function generateStaticParams() {
   return getProductStaticParams();
+}
+
+export async function generateMetadata({
+  params,
+}: Pick<ProductPageProps, "params">): Promise<Metadata> {
+  const { slug } = await params;
+  const product = await getProductBySlug(slug);
+
+  if (!product) {
+    return {
+      title: "Produit introuvable",
+      description: "Ce produit Summit Supply est introuvable.",
+      robots: {
+        index: false,
+        follow: false,
+      },
+    };
+  }
+
+  const description = truncateDescription(
+    product.shortDescription || product.description,
+  );
+
+  return {
+    title: product.name,
+    description,
+    keywords: ["outdoor", "trekking", "bivouac", product.name],
+    robots: {
+      index: true,
+      follow: true,
+    },
+    openGraph: {
+      title: product.name,
+      description,
+      type: "website",
+      images: product.imageUrl ? [product.imageUrl] : undefined,
+    },
+  };
 }
 
 export default async function ProductPage({
@@ -34,12 +83,16 @@ export default async function ProductPage({
   searchParams,
 }: ProductPageProps) {
   const [{ slug }, query] = await Promise.all([params, searchParams]);
-  const product = await getProductBySlug(slug);
+  const [product, locale] = await Promise.all([
+    getProductBySlug(slug),
+    getLocale(),
+  ]);
 
   if (!product) {
     notFound();
   }
 
+  const dictionary = getDictionary(locale);
   const activeTab = getActiveTab(query.tab);
   const badges = getProductBadges(product.slug);
 
@@ -70,7 +123,7 @@ export default async function ProductPage({
               ))}
             </div>
             <p className="text-xs font-bold uppercase tracking-[0.22em] text-emerald-800">
-              Fiche terrain
+              {dictionary.product.sheet}
             </p>
             <h1 className="text-3xl font-black text-slate-950 sm:text-4xl">
               {product.name}
@@ -88,17 +141,21 @@ export default async function ProductPage({
               name: product.name,
               priceCents: product.priceCents,
             }}
+            labels={{
+              add: dictionary.product.addToCart,
+              adding: dictionary.product.adding,
+            }}
           />
           <div className="rounded-xl border border-[#b7652c]/25 bg-[#fff6e6] px-4 py-4">
             <p className="text-xs font-black uppercase tracking-[0.16em] text-[#8b4a24]">
-              Pensé pour le terrain
+              {dictionary.product.fieldUse}
             </p>
             <p className="mt-2 text-sm leading-6 text-slate-700">
               {getProductUse(product.slug)}
             </p>
           </div>
           <dl className="grid grid-cols-3 gap-2 border-t border-stone-200 pt-4 text-center">
-            {["léger", "compact", "fiable"].map((value) => (
+            {dictionary.product.assets.map((value) => (
               <div key={value} className="rounded-lg bg-stone-100/80 px-2 py-2">
                 <dt className="sr-only">Atout</dt>
                 <dd className="text-[11px] font-black uppercase tracking-[0.14em] text-slate-600">
@@ -116,7 +173,7 @@ export default async function ProductPage({
         specifications={product.specifications}
       />
       <SimilarProducts slug={product.slug} />
-      <SponsoredProducts title="Sponsorises avec cette fiche" />
+      <SponsoredProducts title={dictionary.product.sponsoredTitle} />
     </div>
   );
 }

@@ -7,7 +7,29 @@ import { loginAction, type AuthActionState } from "../actions";
 
 const initialState: AuthActionState = {};
 
-export function LoginForm() {
+type LoginFormLabels = {
+  email: string;
+  password: string;
+  signIn: string;
+  signingIn: string;
+  noAccount: string;
+  register: string;
+};
+
+type LoginFormProps = {
+  labels?: LoginFormLabels;
+};
+
+const defaultLabels: LoginFormLabels = {
+  email: "Email",
+  password: "Mot de passe",
+  signIn: "Connexion",
+  signingIn: "Connexion...",
+  noAccount: "Pas encore de compte ?",
+  register: "Inscription",
+};
+
+export function LoginForm({ labels = defaultLabels }: LoginFormProps) {
   const searchParams = useSearchParams();
   const callbackUrl = searchParams.get("callbackUrl") ?? "/";
   const [state, formAction, pending] = useActionState(
@@ -26,7 +48,7 @@ export function LoginForm() {
       ) : null}
 
       <label className="grid gap-2 text-sm font-bold text-slate-700">
-        Email
+        {labels.email}
         <input
           name="email"
           type="email"
@@ -42,7 +64,7 @@ export function LoginForm() {
       </label>
 
       <label className="grid gap-2 text-sm font-bold text-slate-700">
-        Mot de passe
+        {labels.password}
         <input
           name="password"
           type="password"
@@ -63,13 +85,13 @@ export function LoginForm() {
         disabled={pending}
         className="rounded-full bg-emerald-950 px-5 py-3 text-sm font-black text-white shadow-sm transition hover:bg-slate-950 disabled:cursor-not-allowed disabled:opacity-65"
       >
-        {pending ? "Connexion..." : "Connexion"}
+        {pending ? labels.signingIn : labels.signIn}
       </button>
 
       <p className="text-sm text-slate-600">
-        Pas encore de compte ?{" "}
+        {labels.noAccount}{" "}
         <Link href="/register" className="font-black text-emerald-950">
-          Inscription
+          {labels.register}
         </Link>
       </p>
     </form>
